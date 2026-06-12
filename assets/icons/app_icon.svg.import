@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://40yeu527adq7"
-path="res://.godot/imported/app_icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+path="res://.godot/imported/app_icon.svg-9adc4e96e330413336f27d1c8c47116f.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/icons/app_icon.svg"
-dest_files=["res://.godot/imported/app_icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"]
+dest_files=["res://.godot/imported/app_icon.svg-9adc4e96e330413336f27d1c8c47116f.ctex"]
 
 [params]
 

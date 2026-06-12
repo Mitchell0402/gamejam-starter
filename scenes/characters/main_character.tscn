@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bo410k414tlnm"]
 
+[ext_resource type="Script" uid="uid://b8mppn7aghu44" path="res://scenes/characters/main_character.gd" id="1_g01af"]
 [ext_resource type="SpriteFrames" uid="uid://emjmmok5uykm" path="res://resources/sprite_frames/main_character_sprite_frames.tres" id="1_k3002"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_53kqe"]
@@ -11,6 +12,8 @@ size = Vector2(54, 35)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nwtvh"]
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1965101019]
+script = ExtResource("1_g01af")
+combo_window_duration = 0.1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=224037253]
 position = Vector2(0, -17)
@@ -20,7 +23,7 @@ shape = SubResource("CapsuleShape2D_53kqe")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=311216807]
 position = Vector2(0, -19)
 sprite_frames = ExtResource("1_k3002")
-animation = &"idle"
+animation = &"attack1"
 
 [node name="hitbox" type="Area2D" parent="." unique_id=2045887060]
 
@@ -35,3 +38,11 @@ scale = Vector2(1, 1.6399992)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=2124541248]
 shape = SubResource("RectangleShape2D_nwtvh")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=552337518]
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.1
+drag_top_margin = 0.1
+drag_right_margin = 0.1
+drag_bottom_margin = 0.1

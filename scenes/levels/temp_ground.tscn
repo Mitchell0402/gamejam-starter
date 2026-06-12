@@ -1,8 +1,22 @@
-[gd_scene format=3 uid="uid://nyogsogotide"]
+[gd_scene format=4 uid="uid://nyogsogotide"]
 
 [ext_resource type="TileSet" uid="uid://bw3qntq82efx2" path="res://resources/tile_sets/map_tile_set.tres" id="1_agq1u"]
+[ext_resource type="Texture2D" uid="uid://oh08efdm20gi" path="res://assets/art/environment/backgrounds/background_1.png" id="2_80510"]
+[ext_resource type="PackedScene" uid="uid://bo410k414tlnm" path="res://scenes/characters/main_character.tscn" id="3_xoqoa"]
 
 [node name="temp_ground" type="Node2D" unique_id=318514304]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=539191281]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAADABIAAAAEAAYAAAAEABIAAAAEAAYAAAABABIAAAACAAYAAAAGABIAAAAEAAYAAAAIABIAAAAEAAYAAAAKABIAAAAEAAYAAAAMABIAAAAEAAYAAAAOABIAAAAEAAYAAAAQABIAAAAEAAYAAAASABIAAAAEAAYAAAAUABIAAAAGAAYAAAAXABAAAAACAAYAAAAZABAAAAAEAAYAAAAbABAAAAAEAAYAAAAdABAAAAAEAAYAAAAfABAAAAAEAAYAAAAhABAAAAAEAAYAAAAjABAAAAAGAAYAAAA=")
 tile_set = ExtResource("1_agq1u")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=868899721]
+z_index = -10
+position = Vector2(586, 325)
+scale = Vector2(4, 4)
+texture = ExtResource("2_80510")
+
+[node name="CharacterBody2D" parent="." unique_id=1965101019 instance=ExtResource("3_xoqoa")]
+position = Vector2(287, 543)
+scale = Vector2(2, 2)

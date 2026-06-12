@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b4bxtr7ca6arw"
-path="res://.godot/imported/jump.png-c4355381e8f93522e108792c15a83064.ctex"
+path="res://.godot/imported/jump.png-9d41d5a8702d6e5c4b3ca72b975040f3.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/art/characters/main_character/jump.png"
-dest_files=["res://.godot/imported/jump.png-c4355381e8f93522e108792c15a83064.ctex"]
+dest_files=["res://.godot/imported/jump.png-9d41d5a8702d6e5c4b3ca72b975040f3.ctex"]
 
 [params]
 

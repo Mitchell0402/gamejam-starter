@@ -6,12 +6,16 @@
 texture = ExtResource("1_3kp63")
 2:6/size_in_atlas = Vector2i(2, 2)
 2:6/0 = 0
+2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16.223257, -11.771754, 16.520023, -11.771754, 16.124336, 14.343733, -16.4211, 14.24481)
 4:6/size_in_atlas = Vector2i(2, 2)
 4:6/0 = 0
+4:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16.223257, -11.771754, 16.520023, -11.771754, 16.124336, 14.343733, -16.4211, 14.24481)
 6:6/size_in_atlas = Vector2i(2, 2)
 6:6/0 = 0
+6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16.223257, -11.771754, 16.520023, -11.771754, 16.124336, 14.343733, -16.4211, 14.24481)
 8:6/size_in_atlas = Vector2i(2, 2)
 8:6/0 = 0
 
 [resource]
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_yywi3")
