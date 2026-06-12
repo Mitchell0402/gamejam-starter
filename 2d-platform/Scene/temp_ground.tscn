@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://nyogsogotide"]
-
-[ext_resource type="TileSet" uid="uid://bw3qntq82efx2" path="res://Scene/map_tile_set.tres" id="1_agq1u"]
-
-[node name="temp_ground" type="Node2D" unique_id=318514304]
-
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=539191281]
-tile_set = ExtResource("1_agq1u")
