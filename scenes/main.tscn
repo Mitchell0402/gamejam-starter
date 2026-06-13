@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main/game_manager.gd" id="1_manager"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="2_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/start_menu.tscn" id="3_start_menu"]
+[ext_resource type="PackedScene" path="res://scenes/levels/demo_level_01.tscn" id="4_level_01"]
+[ext_resource type="PackedScene" path="res://scenes/levels/demo_level_02.tscn" id="5_level_02"]
+[ext_resource type="PackedScene" path="res://scenes/levels/demo_level_03.tscn" id="6_level_03"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_manager")
+
+[node name="LevelRoot" type="Node" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+
+[node name="HUD" parent="CanvasLayer" instance=ExtResource("2_hud")]
+visible = false
+
+[node name="StartMenu" parent="CanvasLayer" instance=ExtResource("3_start_menu")]

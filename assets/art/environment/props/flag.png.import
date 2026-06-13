@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://re3e4homn1ey"
-path="res://.godot/imported/flag.png-2bcc2a77a7dfe38f0454b1e60bcc741d.ctex"
+path="res://.godot/imported/flag.png-9cb2ec4a5549ffc4cad6fb4eba030e45.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/art/environment/props/flag.png"
-dest_files=["res://.godot/imported/flag.png-2bcc2a77a7dfe38f0454b1e60bcc741d.ctex"]
+dest_files=["res://.godot/imported/flag.png-9cb2ec4a5549ffc4cad6fb4eba030e45.ctex"]
 
 [params]
 

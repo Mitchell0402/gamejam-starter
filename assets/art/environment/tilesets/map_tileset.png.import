@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://coc57e5fsml7g"
-path="res://.godot/imported/map_tileset.png-97e3b3193249e42b4cbf0b40e61b420c.ctex"
+path="res://.godot/imported/map_tileset.png-6e850d113f94ed926e019254b8be4f9a.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/art/environment/tilesets/map_tileset.png"
-dest_files=["res://.godot/imported/map_tileset.png-97e3b3193249e42b4cbf0b40e61b420c.ctex"]
+dest_files=["res://.godot/imported/map_tileset.png-6e850d113f94ed926e019254b8be4f9a.ctex"]
 
 [params]
 

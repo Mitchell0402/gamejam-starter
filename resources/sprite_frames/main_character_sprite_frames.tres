@@ -222,9 +222,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_74pqc")
 }],
-"loop": true,
+"loop": false,
 "name": &"attack1",
-"speed": 5.0
+"speed": 14.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -242,9 +242,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vt7ch")
 }],
-"loop": true,
+"loop": false,
 "name": &"attack2",
-"speed": 5.0
+"speed": 14.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -268,9 +268,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0evoh")
 }],
-"loop": true,
+"loop": false,
 "name": &"attack3",
-"speed": 5.0
+"speed": 14.0
 }, {
 "frames": [{
 "duration": 1.0,
