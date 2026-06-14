@@ -6,9 +6,18 @@
 [ext_resource type="PackedScene" path="res://scenes/levels/demo_level_01.tscn" id="4_level_01"]
 [ext_resource type="PackedScene" path="res://scenes/levels/demo_level_02.tscn" id="5_level_02"]
 [ext_resource type="PackedScene" path="res://scenes/levels/demo_level_03.tscn" id="6_level_03"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="7_pause_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="8_settings_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/controls_menu.tscn" id="9_controls_menu"]
+[ext_resource type="Script" path="res://scripts/main/settings_manager.gd" id="10_settings_manager"]
+[ext_resource type="PackedScene" path="res://scenes/ui/credits_menu.tscn" id="11_credits_menu"]
 
 [node name="Main" type="Node"]
+process_mode = 3
 script = ExtResource("1_manager")
+
+[node name="SettingsManager" type="Node" parent="."]
+script = ExtResource("10_settings_manager")
 
 [node name="LevelRoot" type="Node" parent="."]
 
@@ -19,3 +28,25 @@ process_mode = 3
 visible = false
 
 [node name="StartMenu" parent="CanvasLayer" instance=ExtResource("3_start_menu")]
+
+[node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("7_pause_menu")]
+visible = false
+
+[node name="SettingsMenu" parent="CanvasLayer" instance=ExtResource("8_settings_menu")]
+visible = false
+
+[node name="ControlsMenu" parent="CanvasLayer" instance=ExtResource("9_controls_menu")]
+visible = false
+
+[node name="CreditsMenu" parent="CanvasLayer" instance=ExtResource("11_credits_menu")]
+visible = false
+
+[node name="Fade" type="ColorRect" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

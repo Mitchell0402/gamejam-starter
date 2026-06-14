@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/cursed_warlord.gd" id="1_boss"]
+[ext_resource type="Texture2D" path="res://assets/generated/characters/cursed_warlord.png" id="2_boss_art"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="3_hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="4_health"]
+[ext_resource type="Script" path="res://scripts/combat/posture.gd" id="5_posture"]
+
+[sub_resource type="CapsuleShape2D" id="BodyShape"]
+radius = 16.0
+height = 60.0
+
+[sub_resource type="RectangleShape2D" id="HurtShape"]
+size = Vector2(44, 70)
+
+[sub_resource type="RectangleShape2D" id="AttackShape"]
+size = Vector2(86, 46)
+
+[node name="CursedWarlord" type="CharacterBody2D" groups=["bosses", "enemies"]]
+script = ExtResource("1_boss")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -31)
+shape = SubResource("BodyShape")
+
+[node name="BossSprite" type="Sprite2D" parent="."]
+position = Vector2(0, -52)
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("2_boss_art")
+
+[node name="Telegraph" type="Polygon2D" parent="."]
+visible = false
+position = Vector2(46, -34)
+color = Color(0.95, 0.08, 0.82, 0.42)
+polygon = PackedVector2Array(-10, -28, 84, -8, 84, 8, -10, 28)
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("4_health")
+max_health = 12
+
+[node name="Posture" type="Node" parent="."]
+script = ExtResource("5_posture")
+max_posture = 8.0
+recovery_delay = 1.35
+recovery_speed = 0.8
+
+[node name="hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -36)
+script = ExtResource("3_hurtbox")
+receiver_path = NodePath("..")
+health_path = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox"]
+shape = SubResource("HurtShape")
+
+[node name="AttackArea" type="Area2D" parent="."]
+position = Vector2(42, -34)
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+shape = SubResource("AttackShape")
+disabled = true

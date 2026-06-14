@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/start_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/generated/levels/level_01/broken_village_background.png" id="2_menu_bg"]
 
 [node name="StartMenu" type="Control"]
 layout_mode = 3
@@ -12,14 +13,25 @@ grow_vertical = 2
 mouse_filter = 0
 script = ExtResource("1_menu")
 
-[node name="Backdrop" type="ColorRect" parent="."]
+[node name="Backdrop" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.035, 0.033, 0.043, 1)
+texture = ExtResource("2_menu_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackdropShade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.018, 0.023, 0.48)
 
 [node name="Panel" type="PanelContainer" parent="."]
 layout_mode = 1
@@ -29,9 +41,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -190.0
-offset_top = -150.0
+offset_top = -175.0
 offset_right = 190.0
-offset_bottom = 150.0
+offset_bottom = 175.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -43,19 +55,31 @@ alignment = 1
 [node name="Title" type="Label" parent="Panel/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "PRISON RUN"
+text = "RONIN GATE"
 horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="Panel/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
-text = "Three short routes. Fast sword, dash, survive."
+text = "A three-stage samurai action slice"
 horizontal_alignment = 1
 
 [node name="StartButton" type="Button" parent="Panel/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Start"
+
+[node name="SettingsButton" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Settings"
+
+[node name="ControlsButton" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Controls"
+
+[node name="CreditsButton" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Credits"
 
 [node name="QuitButton" type="Button" parent="Panel/VBoxContainer"]
 layout_mode = 2
@@ -64,5 +88,5 @@ text = "Quit"
 [node name="Hint" type="Label" parent="Panel/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 13
-text = "A/D move  Space jump  Shift dash  J attack  R retry"
+text = "A/D move  Space jump  Shift dash  J attack  K guard"
 horizontal_alignment = 1

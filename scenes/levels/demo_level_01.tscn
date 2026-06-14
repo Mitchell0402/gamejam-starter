@@ -6,13 +6,26 @@
 [ext_resource type="Texture2D" uid="uid://oh08efdm20gi" path="res://assets/art/environment/backgrounds/background_1.png" id="4_bg1"]
 [ext_resource type="Texture2D" uid="uid://ctbwfn821ck0e" path="res://assets/art/environment/backgrounds/background_2.png" id="5_bg2"]
 [ext_resource type="Texture2D" uid="uid://re3e4homn1ey" path="res://assets/art/environment/props/flag.png" id="6_flag"]
-[ext_resource type="Texture2D" uid="uid://bh68xgbmitxht" path="res://assets/art/environment/trees/trees.png" id="7_trees"]
 [ext_resource type="Script" path="res://scripts/levels/checkpoint.gd" id="8_checkpoint"]
 [ext_resource type="Script" path="res://scripts/levels/health_pickup.gd" id="9_pickup"]
 [ext_resource type="Script" path="res://scripts/levels/spike_hazard.gd" id="10_spike"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/bandit_captain.tscn" id="11_boss"]
+[ext_resource type="Texture2D" path="res://assets/generated/levels/level_01/broken_village_background.png" id="12_village_bg"]
+[ext_resource type="Texture2D" path="res://assets/generated/props/level_01/crops/prop_01.png" id="13_village_gate"]
+[ext_resource type="Texture2D" path="res://assets/generated/props/level_01/crops/prop_02.png" id="14_banner_a"]
+[ext_resource type="Texture2D" path="res://assets/generated/props/level_01/crops/prop_04.png" id="15_banner_b"]
+[ext_resource type="Texture2D" path="res://assets/generated/props/level_01/crops/prop_05.png" id="16_fence_a"]
+[ext_resource type="Texture2D" path="res://assets/generated/props/level_01/crops/prop_06.png" id="17_lantern"]
+[ext_resource type="Texture2D" path="res://assets/generated/props/level_01/crops/prop_08.png" id="18_fence_b"]
+[ext_resource type="Texture2D" path="res://assets/generated/props/level_01/crops/prop_09.png" id="19_wood_platform"]
+[ext_resource type="Texture2D" path="res://assets/generated/props/level_01/crops/prop_10.png" id="20_stone_edge"]
+[ext_resource type="Texture2D" path="res://assets/generated/props/level_01/crops/prop_11.png" id="21_rock_platform"]
+[ext_resource type="Texture2D" path="res://assets/generated/interactables/health_pickup.png" id="30_health_pickup"]
+[ext_resource type="Texture2D" path="res://assets/generated/interactables/spike_hazard.png" id="31_spike_hazard"]
+[ext_resource type="Texture2D" path="res://assets/generated/interactables/boss_gate_seal_red.png" id="32_boss_gate_red"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
-size = Vector2(1320, 40)
+size = Vector2(6100, 40)
 
 [sub_resource type="RectangleShape2D" id="PlatformShape"]
 size = Vector2(210, 28)
@@ -29,31 +42,44 @@ radius = 18.0
 [sub_resource type="RectangleShape2D" id="SpikeShape"]
 size = Vector2(78, 24)
 
+[sub_resource type="RectangleShape2D" id="BossTriggerShape"]
+size = Vector2(160, 120)
+
+[sub_resource type="RectangleShape2D" id="BossGateShape"]
+size = Vector2(24, 96)
+
 [node name="DemoLevel01" type="Node2D"]
 script = ExtResource("1_level")
 level_number = 1
+platform_dressing_texture_paths = PackedStringArray("res://assets/generated/props/level_01/crops/prop_09.png", "res://assets/generated/props/level_01/crops/prop_10.png", "res://assets/generated/props/level_01/crops/prop_11.png")
+
+[node name="StartBackdrop" type="Sprite2D" parent="."]
+position = Vector2(560, 150)
+scale = Vector2(1.32, 0.62)
+texture = ExtResource("12_village_bg")
+centered = true
 
 [node name="Background1" type="Sprite2D" parent="."]
-position = Vector2(520, 90)
-scale = Vector2(5.6, 3.5)
-texture = ExtResource("4_bg1")
+position = Vector2(2850, 155)
+scale = Vector2(3.05, 0.92)
+texture = ExtResource("12_village_bg")
 centered = true
 
 [node name="Background2" type="Sprite2D" parent="."]
-position = Vector2(870, 118)
-scale = Vector2(4.4, 3.0)
-modulate = Color(0.55, 0.6, 0.78, 0.72)
+position = Vector2(3000, 132)
+scale = Vector2(18.0, 2.4)
+modulate = Color(0.33, 0.38, 0.48, 0.28)
 texture = ExtResource("5_bg2")
 
 [node name="Ground" type="StaticBody2D" parent="."]
-position = Vector2(570, 330)
+position = Vector2(3050, 330)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
 shape = SubResource("GroundShape")
 
 [node name="GroundVisual" type="Polygon2D" parent="Ground"]
-color = Color(0.11, 0.105, 0.13, 1)
-polygon = PackedVector2Array(-660, -20, 660, -20, 660, 20, -660, 20)
+color = Color(0.11, 0.105, 0.13, 0.04)
+polygon = PackedVector2Array(-3050, -20, 3050, -20, 3050, 20, -3050, 20)
 
 [node name="PlatformA" type="StaticBody2D" parent="."]
 position = Vector2(315, 235)
@@ -62,8 +88,13 @@ position = Vector2(315, 235)
 shape = SubResource("PlatformShape")
 
 [node name="Visual" type="Polygon2D" parent="PlatformA"]
-color = Color(0.16, 0.145, 0.18, 1)
+color = Color(0.12, 0.105, 0.105, 0.04)
 polygon = PackedVector2Array(-105, -14, 105, -14, 105, 14, -105, 14)
+
+[node name="GeneratedEdge" type="Sprite2D" parent="PlatformA"]
+position = Vector2(0, -18)
+scale = Vector2(0.59, 0.24)
+texture = ExtResource("21_rock_platform")
 
 [node name="PlatformB" type="StaticBody2D" parent="."]
 position = Vector2(585, 185)
@@ -72,8 +103,13 @@ position = Vector2(585, 185)
 shape = SubResource("PlatformShape")
 
 [node name="Visual" type="Polygon2D" parent="PlatformB"]
-color = Color(0.16, 0.145, 0.18, 1)
+color = Color(0.12, 0.105, 0.105, 0.04)
 polygon = PackedVector2Array(-105, -14, 105, -14, 105, 14, -105, 14)
+
+[node name="GeneratedEdge" type="Sprite2D" parent="PlatformB"]
+position = Vector2(0, -18)
+scale = Vector2(0.32, 0.22)
+texture = ExtResource("19_wood_platform")
 
 [node name="PlatformC" type="StaticBody2D" parent="."]
 position = Vector2(885, 245)
@@ -82,13 +118,178 @@ position = Vector2(885, 245)
 shape = SubResource("PlatformShape")
 
 [node name="Visual" type="Polygon2D" parent="PlatformC"]
-color = Color(0.16, 0.145, 0.18, 1)
+color = Color(0.12, 0.105, 0.105, 0.04)
 polygon = PackedVector2Array(-105, -14, 105, -14, 105, 14, -105, 14)
 
-[node name="Trees" type="Sprite2D" parent="."]
-position = Vector2(210, 289)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("7_trees")
+[node name="GeneratedEdge" type="Sprite2D" parent="PlatformC"]
+position = Vector2(0, -18)
+scale = Vector2(0.65, 0.24)
+texture = ExtResource("20_stone_edge")
+
+[node name="PlatformD" type="StaticBody2D" parent="."]
+position = Vector2(1240, 210)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformD"]
+shape = SubResource("PlatformShape")
+
+[node name="Visual" type="Polygon2D" parent="PlatformD"]
+color = Color(0.12, 0.105, 0.105, 0.04)
+polygon = PackedVector2Array(-105, -14, 105, -14, 105, 14, -105, 14)
+
+[node name="GeneratedEdge" type="Sprite2D" parent="PlatformD"]
+position = Vector2(0, -18)
+scale = Vector2(0.32, 0.22)
+texture = ExtResource("19_wood_platform")
+
+[node name="PlatformE" type="StaticBody2D" parent="."]
+position = Vector2(1580, 250)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformE"]
+shape = SubResource("PlatformShape")
+
+[node name="Visual" type="Polygon2D" parent="PlatformE"]
+color = Color(0.12, 0.105, 0.105, 0.04)
+polygon = PackedVector2Array(-105, -14, 105, -14, 105, 14, -105, 14)
+
+[node name="GeneratedEdge" type="Sprite2D" parent="PlatformE"]
+position = Vector2(0, -18)
+scale = Vector2(0.59, 0.24)
+texture = ExtResource("21_rock_platform")
+
+[node name="PlatformF" type="StaticBody2D" parent="."]
+position = Vector2(1905, 205)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformF"]
+shape = SubResource("PlatformShape")
+
+[node name="Visual" type="Polygon2D" parent="PlatformF"]
+color = Color(0.12, 0.105, 0.105, 0.04)
+polygon = PackedVector2Array(-105, -14, 105, -14, 105, 14, -105, 14)
+
+[node name="GeneratedEdge" type="Sprite2D" parent="PlatformF"]
+position = Vector2(0, -18)
+scale = Vector2(0.65, 0.24)
+texture = ExtResource("20_stone_edge")
+
+[node name="PlatformG" type="StaticBody2D" parent="."]
+position = Vector2(2295, 242)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformG"]
+shape = SubResource("PlatformShape")
+
+[node name="Visual" type="Polygon2D" parent="PlatformG"]
+color = Color(0.12, 0.105, 0.105, 0.04)
+polygon = PackedVector2Array(-105, -14, 105, -14, 105, 14, -105, 14)
+
+[node name="GeneratedEdge" type="Sprite2D" parent="PlatformG"]
+position = Vector2(0, -18)
+scale = Vector2(0.59, 0.24)
+texture = ExtResource("21_rock_platform")
+
+[node name="PlatformH" type="StaticBody2D" parent="."]
+position = Vector2(2675, 190)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformH"]
+shape = SubResource("PlatformShape")
+
+[node name="Visual" type="Polygon2D" parent="PlatformH"]
+color = Color(0.12, 0.105, 0.105, 0.04)
+polygon = PackedVector2Array(-105, -14, 105, -14, 105, 14, -105, 14)
+
+[node name="GeneratedEdge" type="Sprite2D" parent="PlatformH"]
+position = Vector2(0, -18)
+scale = Vector2(0.32, 0.22)
+texture = ExtResource("19_wood_platform")
+
+[node name="PlatformI" type="StaticBody2D" parent="."]
+position = Vector2(3075, 235)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformI"]
+shape = SubResource("PlatformShape")
+
+[node name="Visual" type="Polygon2D" parent="PlatformI"]
+color = Color(0.12, 0.105, 0.105, 0.04)
+polygon = PackedVector2Array(-105, -14, 105, -14, 105, 14, -105, 14)
+
+[node name="GeneratedEdge" type="Sprite2D" parent="PlatformI"]
+position = Vector2(0, -18)
+scale = Vector2(0.65, 0.24)
+texture = ExtResource("20_stone_edge")
+
+[node name="PlatformJ" type="StaticBody2D" parent="."]
+position = Vector2(3465, 185)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformJ"]
+shape = SubResource("PlatformShape")
+
+[node name="Visual" type="Polygon2D" parent="PlatformJ"]
+color = Color(0.12, 0.105, 0.105, 0.04)
+polygon = PackedVector2Array(-105, -14, 105, -14, 105, 14, -105, 14)
+
+[node name="GeneratedEdge" type="Sprite2D" parent="PlatformJ"]
+position = Vector2(0, -18)
+scale = Vector2(0.32, 0.22)
+texture = ExtResource("19_wood_platform")
+
+[node name="PlatformK" type="StaticBody2D" parent="."]
+position = Vector2(3885, 250)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformK"]
+shape = SubResource("PlatformShape")
+
+[node name="Visual" type="Polygon2D" parent="PlatformK"]
+color = Color(0.12, 0.105, 0.105, 0.04)
+polygon = PackedVector2Array(-105, -14, 105, -14, 105, 14, -105, 14)
+
+[node name="GeneratedEdge" type="Sprite2D" parent="PlatformK"]
+position = Vector2(0, -18)
+scale = Vector2(0.59, 0.24)
+texture = ExtResource("21_rock_platform")
+
+[node name="PlatformL" type="StaticBody2D" parent="."]
+position = Vector2(4305, 205)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformL"]
+shape = SubResource("PlatformShape")
+
+[node name="Visual" type="Polygon2D" parent="PlatformL"]
+color = Color(0.12, 0.105, 0.105, 0.04)
+polygon = PackedVector2Array(-105, -14, 105, -14, 105, 14, -105, 14)
+
+[node name="GeneratedEdge" type="Sprite2D" parent="PlatformL"]
+position = Vector2(0, -18)
+scale = Vector2(0.65, 0.24)
+texture = ExtResource("20_stone_edge")
+
+[node name="VillageGateProp" type="Sprite2D" parent="."]
+position = Vector2(5045, 254)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("13_village_gate")
+
+[node name="CheckpointBannerProp" type="Sprite2D" parent="."]
+position = Vector2(355, 246)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("14_banner_a")
+
+[node name="BossBannerProp" type="Sprite2D" parent="."]
+position = Vector2(4765, 243)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("15_banner_b")
+
+[node name="FencePropA" type="Sprite2D" parent="."]
+position = Vector2(218, 303)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("16_fence_a")
+
+[node name="FencePropB" type="Sprite2D" parent="."]
+position = Vector2(865, 305)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("18_fence_b")
+
+[node name="StoneLanternProp" type="Sprite2D" parent="."]
+position = Vector2(5385, 285)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("17_lantern")
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(70, 292)
@@ -101,6 +302,55 @@ position = Vector2(705, 147)
 
 [node name="GuardC" parent="." instance=ExtResource("3_guard")]
 position = Vector2(1010, 292)
+
+[node name="GuardD" parent="." instance=ExtResource("3_guard")]
+position = Vector2(1455, 292)
+
+[node name="GuardE" parent="." instance=ExtResource("3_guard")]
+position = Vector2(1865, 167)
+
+[node name="GuardF" parent="." instance=ExtResource("3_guard")]
+position = Vector2(2305, 204)
+
+[node name="GuardG" parent="." instance=ExtResource("3_guard")]
+position = Vector2(2690, 152)
+
+[node name="GuardH" parent="." instance=ExtResource("3_guard")]
+position = Vector2(3130, 292)
+
+[node name="GuardI" parent="." instance=ExtResource("3_guard")]
+position = Vector2(3895, 212)
+
+[node name="GuardJ" parent="." instance=ExtResource("3_guard")]
+position = Vector2(4330, 167)
+
+[node name="BanditCaptain" parent="." instance=ExtResource("11_boss")]
+position = Vector2(5000, 292)
+
+[node name="BossArenaTrigger" type="Area2D" parent="."]
+position = Vector2(4895, 272)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossArenaTrigger"]
+shape = SubResource("BossTriggerShape")
+
+[node name="BossGate" type="StaticBody2D" parent="."]
+visible = false
+position = Vector2(4745, 282)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossGate"]
+shape = SubResource("BossGateShape")
+disabled = true
+
+[node name="Visual" type="Polygon2D" parent="BossGate"]
+color = Color(0.45, 0.12, 0.1, 0.10)
+polygon = PackedVector2Array(-12, -48, 12, -48, 12, 48, -12, 48)
+
+[node name="SealArt" type="Sprite2D" parent="BossGate"]
+position = Vector2(0, 0)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("32_boss_gate_red")
 
 [node name="CheckpointA" type="Area2D" parent="." groups=["checkpoints"]]
 position = Vector2(350, 292)
@@ -116,6 +366,34 @@ scale = Vector2(0.75, 0.75)
 modulate = Color(0.6, 0.85, 1, 1)
 texture = ExtResource("6_flag")
 
+[node name="CheckpointB" type="Area2D" parent="." groups=["checkpoints"]]
+position = Vector2(1690, 292)
+script = ExtResource("8_checkpoint")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CheckpointB"]
+position = Vector2(0, -36)
+shape = SubResource("CheckpointShape")
+
+[node name="Flag" type="Sprite2D" parent="CheckpointB"]
+position = Vector2(0, -38)
+scale = Vector2(0.75, 0.75)
+modulate = Color(0.6, 0.85, 1, 1)
+texture = ExtResource("6_flag")
+
+[node name="CheckpointC" type="Area2D" parent="." groups=["checkpoints"]]
+position = Vector2(3600, 292)
+script = ExtResource("8_checkpoint")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CheckpointC"]
+position = Vector2(0, -36)
+shape = SubResource("CheckpointShape")
+
+[node name="Flag" type="Sprite2D" parent="CheckpointC"]
+position = Vector2(0, -38)
+scale = Vector2(0.75, 0.75)
+modulate = Color(0.6, 0.85, 1, 1)
+texture = ExtResource("6_flag")
+
 [node name="HealthPickupA" type="Area2D" parent="."]
 position = Vector2(590, 138)
 script = ExtResource("9_pickup")
@@ -125,8 +403,47 @@ heal_amount = 2
 shape = SubResource("PickupShape")
 
 [node name="Visual" type="Polygon2D" parent="HealthPickupA"]
-color = Color(0.2, 0.95, 0.5, 1)
+color = Color(0.2, 0.95, 0.5, 0.10)
 polygon = PackedVector2Array(0, -16, 14, 0, 0, 16, -14, 0)
+
+[node name="GeneratedArt" type="Sprite2D" parent="HealthPickupA"]
+position = Vector2(0, -2)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("30_health_pickup")
+
+[node name="HealthPickupB" type="Area2D" parent="."]
+position = Vector2(1580, 203)
+script = ExtResource("9_pickup")
+heal_amount = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HealthPickupB"]
+shape = SubResource("PickupShape")
+
+[node name="Visual" type="Polygon2D" parent="HealthPickupB"]
+color = Color(0.2, 0.95, 0.5, 0.10)
+polygon = PackedVector2Array(0, -16, 14, 0, 0, 16, -14, 0)
+
+[node name="GeneratedArt" type="Sprite2D" parent="HealthPickupB"]
+position = Vector2(0, -2)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("30_health_pickup")
+
+[node name="HealthPickupC" type="Area2D" parent="."]
+position = Vector2(3465, 138)
+script = ExtResource("9_pickup")
+heal_amount = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HealthPickupC"]
+shape = SubResource("PickupShape")
+
+[node name="Visual" type="Polygon2D" parent="HealthPickupC"]
+color = Color(0.2, 0.95, 0.5, 0.10)
+polygon = PackedVector2Array(0, -16, 14, 0, 0, 16, -14, 0)
+
+[node name="GeneratedArt" type="Sprite2D" parent="HealthPickupC"]
+position = Vector2(0, -2)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("30_health_pickup")
 
 [node name="SpikeA" type="Area2D" parent="."]
 position = Vector2(820, 298)
@@ -137,11 +454,67 @@ damage = 1
 shape = SubResource("SpikeShape")
 
 [node name="Visual" type="Polygon2D" parent="SpikeA"]
-color = Color(0.8, 0.12, 0.16, 1)
+color = Color(0.8, 0.12, 0.16, 0.10)
 polygon = PackedVector2Array(-39, 12, -26, -12, -13, 12, 0, -12, 13, 12, 26, -12, 39, 12)
 
+[node name="GeneratedArt" type="Sprite2D" parent="SpikeA"]
+position = Vector2(0, -2)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("31_spike_hazard")
+
+[node name="SpikeB" type="Area2D" parent="."]
+position = Vector2(1335, 298)
+script = ExtResource("10_spike")
+damage = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpikeB"]
+shape = SubResource("SpikeShape")
+
+[node name="Visual" type="Polygon2D" parent="SpikeB"]
+color = Color(0.8, 0.12, 0.16, 0.10)
+polygon = PackedVector2Array(-39, 12, -26, -12, -13, 12, 0, -12, 13, 12, 26, -12, 39, 12)
+
+[node name="GeneratedArt" type="Sprite2D" parent="SpikeB"]
+position = Vector2(0, -2)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("31_spike_hazard")
+
+[node name="SpikeC" type="Area2D" parent="."]
+position = Vector2(2855, 298)
+script = ExtResource("10_spike")
+damage = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpikeC"]
+shape = SubResource("SpikeShape")
+
+[node name="Visual" type="Polygon2D" parent="SpikeC"]
+color = Color(0.8, 0.12, 0.16, 0.10)
+polygon = PackedVector2Array(-39, 12, -26, -12, -13, 12, 0, -12, 13, 12, 26, -12, 39, 12)
+
+[node name="GeneratedArt" type="Sprite2D" parent="SpikeC"]
+position = Vector2(0, -2)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("31_spike_hazard")
+
+[node name="SpikeD" type="Area2D" parent="."]
+position = Vector2(4105, 298)
+script = ExtResource("10_spike")
+damage = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpikeD"]
+shape = SubResource("SpikeShape")
+
+[node name="Visual" type="Polygon2D" parent="SpikeD"]
+color = Color(0.8, 0.12, 0.16, 0.10)
+polygon = PackedVector2Array(-39, 12, -26, -12, -13, 12, 0, -12, 13, 12, 26, -12, 39, 12)
+
+[node name="GeneratedArt" type="Sprite2D" parent="SpikeD"]
+position = Vector2(0, -2)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("31_spike_hazard")
+
 [node name="Exit" type="Area2D" parent="."]
-position = Vector2(1175, 275)
+position = Vector2(5400, 275)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
 shape = SubResource("ExitShape")

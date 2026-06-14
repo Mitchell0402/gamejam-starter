@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/shrine_guardian.gd" id="1_boss"]
+[ext_resource type="Texture2D" path="res://assets/generated/characters/shrine_guardian.png" id="2_boss_art"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="3_hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="4_health"]
+[ext_resource type="Script" path="res://scripts/combat/posture.gd" id="5_posture"]
+
+[sub_resource type="CapsuleShape2D" id="BodyShape"]
+radius = 18.0
+height = 62.0
+
+[sub_resource type="RectangleShape2D" id="HurtShape"]
+size = Vector2(46, 72)
+
+[sub_resource type="RectangleShape2D" id="AttackShape"]
+size = Vector2(78, 48)
+
+[node name="ShrineGuardian" type="CharacterBody2D" groups=["bosses", "enemies"]]
+script = ExtResource("1_boss")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -32)
+shape = SubResource("BodyShape")
+
+[node name="BossSprite" type="Sprite2D" parent="."]
+position = Vector2(0, -52)
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("2_boss_art")
+
+[node name="Telegraph" type="Polygon2D" parent="."]
+visible = false
+position = Vector2(42, -34)
+color = Color(0.1, 0.95, 0.82, 0.42)
+polygon = PackedVector2Array(-10, -30, 76, -10, 76, 10, -10, 30)
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("4_health")
+max_health = 10
+
+[node name="Posture" type="Node" parent="."]
+script = ExtResource("5_posture")
+max_posture = 7.0
+recovery_delay = 1.8
+recovery_speed = 0.55
+
+[node name="hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -36)
+script = ExtResource("3_hurtbox")
+receiver_path = NodePath("..")
+health_path = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox"]
+shape = SubResource("HurtShape")
+
+[node name="AttackArea" type="Area2D" parent="."]
+position = Vector2(38, -34)
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+shape = SubResource("AttackShape")
+disabled = true

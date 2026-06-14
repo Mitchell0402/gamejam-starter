@@ -1,0 +1,107 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/characters/player_samurai/idle.png" id="1_idle"]
+[ext_resource type="Texture2D" path="res://assets/generated/characters/player_samurai/run_01.png" id="2_run_01"]
+[ext_resource type="Texture2D" path="res://assets/generated/characters/player_samurai/run_02.png" id="3_run_02"]
+[ext_resource type="Texture2D" path="res://assets/generated/characters/player_samurai/jump_start.png" id="4_jump_start"]
+[ext_resource type="Texture2D" path="res://assets/generated/characters/player_samurai/jump_fall.png" id="5_jump_fall"]
+[ext_resource type="Texture2D" path="res://assets/generated/characters/player_samurai/dash.png" id="6_dash"]
+[ext_resource type="Texture2D" path="res://assets/generated/characters/player_samurai/guard.png" id="7_guard"]
+[ext_resource type="Texture2D" path="res://assets/generated/characters/player_samurai/attack_01.png" id="8_attack_01"]
+[ext_resource type="Texture2D" path="res://assets/generated/characters/player_samurai/attack_02.png" id="9_attack_02"]
+[ext_resource type="Texture2D" path="res://assets/generated/characters/player_samurai/death.png" id="10_death"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_attack_01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_attack_02")
+}],
+"loop": false,
+"name": &"attack1",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_attack_02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_attack_01")
+}],
+"loop": false,
+"name": &"attack2",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_guard")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_attack_02")
+}],
+"loop": false,
+"name": &"attack3",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_death")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_dash")
+}],
+"loop": true,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_idle")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_jump_start")
+}],
+"loop": true,
+"name": &"jump_apex",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_jump_fall")
+}],
+"loop": true,
+"name": &"jump_fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_jump_start")
+}],
+"loop": true,
+"name": &"jump_start",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_run_01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_run_02")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]

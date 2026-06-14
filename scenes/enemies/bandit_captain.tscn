@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/bandit_captain.gd" id="1_boss"]
+[ext_resource type="Texture2D" path="res://assets/generated/characters/bandit_captain.png" id="2_boss_art"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="3_hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="4_health"]
+[ext_resource type="Script" path="res://scripts/combat/posture.gd" id="5_posture"]
+
+[sub_resource type="CapsuleShape2D" id="BodyShape"]
+radius = 13.0
+height = 48.0
+
+[sub_resource type="RectangleShape2D" id="HurtShape"]
+size = Vector2(34, 56)
+
+[sub_resource type="RectangleShape2D" id="AttackShape"]
+size = Vector2(54, 42)
+
+[node name="BanditCaptain" type="CharacterBody2D" groups=["bosses", "enemies"]]
+script = ExtResource("1_boss")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -24)
+shape = SubResource("BodyShape")
+
+[node name="BossSprite" type="Sprite2D" parent="."]
+position = Vector2(0, -40)
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("2_boss_art")
+
+[node name="Telegraph" type="Polygon2D" parent="."]
+visible = false
+position = Vector2(30, -30)
+color = Color(1, 0.22, 0.08, 0.42)
+polygon = PackedVector2Array(-8, -26, 52, -8, 52, 8, -8, 26)
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("4_health")
+max_health = 7
+
+[node name="Posture" type="Node" parent="."]
+script = ExtResource("5_posture")
+max_posture = 5.0
+recovery_delay = 1.6
+recovery_speed = 0.7
+
+[node name="hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -28)
+script = ExtResource("3_hurtbox")
+receiver_path = NodePath("..")
+health_path = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox"]
+shape = SubResource("HurtShape")
+
+[node name="AttackArea" type="Area2D" parent="."]
+position = Vector2(24, -28)
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+shape = SubResource("AttackShape")
+disabled = true

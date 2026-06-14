@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/ashigaru_spearman_sprite_frames.tres" id="1_frames"]
+[ext_resource type="Script" path="res://scripts/enemies/ashigaru_spearman.gd" id="2_spearman"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="3_hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="4_health"]
+[ext_resource type="Script" path="res://scripts/combat/posture.gd" id="5_posture"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_spearman"]
+radius = 8.0
+height = 34.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(24, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
+size = Vector2(72, 30)
+
+[node name="AshigaruSpearman" type="CharacterBody2D" groups=["enemies"]]
+script = ExtResource("2_spearman")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -17)
+shape = SubResource("CapsuleShape2D_spearman")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -28)
+scale = Vector2(0.14, 0.14)
+sprite_frames = ExtResource("1_frames")
+animation = &"idle"
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("4_health")
+max_health = 3
+
+[node name="Posture" type="Node" parent="."]
+script = ExtResource("5_posture")
+max_posture = 4.0
+
+[node name="hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -16)
+script = ExtResource("3_hurtbox")
+receiver_path = NodePath("..")
+health_path = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox"]
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="AttackArea" type="Area2D" parent="."]
+position = Vector2(0, -17)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+shape = SubResource("RectangleShape2D_attack")

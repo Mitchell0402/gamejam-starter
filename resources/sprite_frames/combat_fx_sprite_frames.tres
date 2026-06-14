@@ -1,0 +1,73 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/vfx/combat_fx/slash_01.png" id="1_slash_01"]
+[ext_resource type="Texture2D" path="res://assets/generated/vfx/combat_fx/slash_02.png" id="2_slash_02"]
+[ext_resource type="Texture2D" path="res://assets/generated/vfx/combat_fx/slash_03.png" id="3_slash_03"]
+[ext_resource type="Texture2D" path="res://assets/generated/vfx/combat_fx/hit_spark_01.png" id="4_hit_spark_01"]
+[ext_resource type="Texture2D" path="res://assets/generated/vfx/combat_fx/hit_spark_02.png" id="5_hit_spark_02"]
+[ext_resource type="Texture2D" path="res://assets/generated/vfx/combat_fx/hit_spark_03.png" id="6_hit_spark_03"]
+[ext_resource type="Texture2D" path="res://assets/generated/vfx/combat_fx/parry_spark_01.png" id="7_parry_spark_01"]
+[ext_resource type="Texture2D" path="res://assets/generated/vfx/combat_fx/parry_spark_02.png" id="8_parry_spark_02"]
+[ext_resource type="Texture2D" path="res://assets/generated/vfx/combat_fx/parry_spark_03.png" id="9_parry_spark_03"]
+[ext_resource type="Texture2D" path="res://assets/generated/vfx/combat_fx/posture_break_01.png" id="10_posture_break_01"]
+[ext_resource type="Texture2D" path="res://assets/generated/vfx/combat_fx/posture_break_02.png" id="11_posture_break_02"]
+[ext_resource type="Texture2D" path="res://assets/generated/vfx/combat_fx/posture_break_03.png" id="12_posture_break_03"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_hit_spark_01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_hit_spark_02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_hit_spark_03")
+}],
+"loop": false,
+"name": &"hit_spark",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_parry_spark_01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_parry_spark_02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_parry_spark_03")
+}],
+"loop": false,
+"name": &"parry_spark",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_posture_break_01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_posture_break_02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_posture_break_03")
+}],
+"loop": false,
+"name": &"posture_break",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_slash_01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_slash_02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_slash_03")
+}],
+"loop": false,
+"name": &"slash",
+"speed": 20.0
+}]

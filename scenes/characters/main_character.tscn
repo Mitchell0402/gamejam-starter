@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://bo410k414tlnm"]
 
-[ext_resource type="SpriteFrames" uid="uid://emjmmok5uykm" path="res://resources/sprite_frames/main_character_sprite_frames.tres" id="1_k3002"]
-[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="2_player"]
-[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="3_hitbox"]
-[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="4_hurtbox"]
-[ext_resource type="Script" path="res://scripts/combat/health.gd" id="5_health"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/player_samurai_sprite_frames.tres" id="1_k3002"]
+[ext_resource type="Script" uid="uid://dk2gag6p54dnk" path="res://scripts/player/player_controller.gd" id="2_player"]
+[ext_resource type="Script" uid="uid://dim1qhwdfqfir" path="res://scripts/combat/hitbox.gd" id="3_hitbox"]
+[ext_resource type="Script" uid="uid://c7syh1oyuwxym" path="res://scripts/combat/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Script" uid="uid://by1yyxxvc3w41" path="res://scripts/combat/health.gd" id="5_health"]
+[ext_resource type="Script" uid="uid://ipmrtpigo668" path="res://scripts/combat/posture.gd" id="6_posture"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_53kqe"]
 radius = 8.0
@@ -24,13 +25,13 @@ scale = Vector2(1, 1.1200004)
 shape = SubResource("CapsuleShape2D_53kqe")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=311216807]
-position = Vector2(0, -19)
+position = Vector2(0, -28)
+scale = Vector2(0.15, 0.15)
 sprite_frames = ExtResource("1_k3002")
-animation = &"idle"
+animation = &"attack1"
 
 [node name="hitbox" type="Area2D" parent="." unique_id=2045887060]
 script = ExtResource("3_hitbox")
-damage = 1
 knockback_strength = 340.0
 owner_path = NodePath("..")
 
@@ -50,13 +51,16 @@ health_path = NodePath("../Health")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=2124541248]
 shape = SubResource("RectangleShape2D_nwtvh")
 
-[node name="Health" type="Node" parent="."]
+[node name="Health" type="Node" parent="." unique_id=284831028]
 script = ExtResource("5_health")
 max_health = 5
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Posture" type="Node" parent="." unique_id=83848754]
+script = ExtResource("6_posture")
+max_posture = 4.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1107139960]
 position = Vector2(0, -24)
-enabled = true
 zoom = Vector2(2.5, 2.5)
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/combat_fx_sprite_frames.tres" id="1_frames"]
+[ext_resource type="Script" path="res://scripts/vfx/combat_fx.gd" id="2_fx"]
+
+[node name="CombatFx" type="Node2D"]
+z_index = 20
+script = ExtResource("2_fx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.42, 0.42)
+sprite_frames = ExtResource("1_frames")
+animation = &"slash"
